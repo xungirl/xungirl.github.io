@@ -36,7 +36,7 @@ params:
   TocOpen: false
   homeInfoParams:
     Title: "Hi there 👋"
-    Content: "Welcome to my blog. I write about programming, algorithms, and software engineering."
+    Content: "Welcome to my blog. I write about programming, algorithms, and software engineering.<br>New: [后端架构八股图解 · Backend fundamentals, interactive →](/backend-bagu/)"
   socialIcons:
     - name: github
       url: "https://github.com/xungirl"
@@ -71,6 +71,10 @@ menu:
       name: About
       url: /about/
       weight: 4
+    - identifier: backend-bagu
+      name: 后端八股
+      url: /backend-bagu/
+      weight: 5
 
 outputs:
   home:
