@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Jensen Zhang</title><meta name="description" content="Paper reproductions by Jensen Zhang: independent implementations of published methods, run under pre-registered plans.">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --paper:#fffefb; --desk:#ecebe6; --ink:#1b1b1f; --muted:#5b5d66; --rule:#d9d6cc; --accent:#c2512f; color-scheme: light; }
+* { box-sizing: border-box; } body { margin:0; background:var(--desk); color:var(--ink); font:16px/1.55 "STIX Two Text", Georgia, serif; }
+main { max-width:860px; margin:28px auto; background:var(--paper); padding:34px 40px 40px; box-shadow:0 12px 40px rgba(0,0,0,.08); }
+@media (max-width:720px) { main { margin:0; padding:22px 16px; } }
+.kicker { text-align:center; font-style:italic; color:var(--muted); font-size:14px; border-bottom:1px solid var(--rule); padding-bottom:6px; }
+h1 { text-align:center; font-size:clamp(28px,5vw,40px); margin:14px 0 4px; }
+.sub { text-align:center; color:var(--muted); margin:0 0 26px; }
+.entry { border:1px solid var(--rule); border-radius:12px; padding:18px 22px; background:#fff; margin-bottom:16px; }
+.entry h2 { margin:2px 0 6px; font-size:24px; } .entry h2 a { color:inherit; text-decoration:none; } .entry h2 a:hover { color:var(--accent); }
+.entry h3 { font-size:13px; font-family:"JetBrains Mono", monospace; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:14px 0 4px; }
+.entry ul { margin:0; padding-left:20px; } .entry li { margin:3px 0; }
+.cite { border-left:3px solid var(--accent); padding-left:10px; color:#33343a; }
+.kind { font:11px "JetBrains Mono", monospace; color:var(--accent); text-transform:uppercase; letter-spacing:.06em; }
+.meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin:14px 0 0; font-size:14px; }
+.stack { font-style:italic; color:var(--muted); }
+.foot { text-align:center; font-size:13px; color:var(--muted); margin-top:22px; } a { color:#1f4f8f; }
+</style></head><body><main>
+<div class="kicker">Research · Paper reproductions</div><h1>Jensen Zhang · Research</h1>
+<p class="sub">Independent implementations of published methods, tested under pre-registered plans; null results are reported as such.
+All projects, including engineering work: <a href="/projects/">/projects/</a>.</p>
+<article class="entry">
+  <div class="kind">Paper reproduction</div>
+  <h2><a href="/lamarck/">lamarck</a></h2>
+  <p class="cite">Reproduces <b>Self-Improvement Memory (SIM)</b>, Yu et al., <a href="https://arxiv.org/abs/2611.18856">arXiv 2611.18856</a>. The paper ships no code; this is an independent, open-source implementation.</p>
+  <p>An LLM proposer edits an agent harness as git branches; every candidate is evaluated in a fresh gVisor container behind a budget-capped LLM gateway, and each edit&#x27;s predicted fixes are sealed before evaluation. Implements the full continual-RSI protocol (four conditions, paired design) on an RRSI-style engine (Xia et al., arXiv 2609.24972).</p>
+  <h3>Findings</h3><ul><li><b>SIM itself.</b> No detectable benefit at pilot scale: Full SIM minus Harness Transfer on BIRD held-out was −1.67 points (n = 3, 95% CI [−20.6, +17.3]); the pre-registered primary test was not significant.</li><li><b>Stronger search model.</b> Study 3, a pre-registered confirmatory replication (fixed n = 10): held-out accuracy rose +3.75 points, 95% CI [+1.19, +6.31], one-sided p = 0.0046. Verdict by the pre-registered rule: replicated.</li><li><b>Harness transfer.</b> 6 of 7 Spider-evolved harnesses started below the seed harness on BIRD held-out.</li></ul>
+  <h3>How it stayed honest</h3><p>Plans committed in PREREG.md before any run; every deviation appended with what had been seen when it was decided; held-out tasks never reach the proposer (checked by a test on every prompt); provider failures are discarded, not scored; spending caps enforced in code.</p>
+  <p class="meta"><span class="stack">Python · gVisor · Docker · SciPy</span><span class="links"><a href="/lamarck/">Animated report</a> · <a href="https://github.com/xungirl/lamarck">GitHub</a> · <a href="https://arxiv.org/abs/2611.18856">Paper</a></span></p>
+</article>
+<p class="foot"><a href="/projects/">all projects</a> · <a href="https://github.com/xungirl">github.com/xungirl</a> · <a href="/">blog</a></p>
+</main></body></html>

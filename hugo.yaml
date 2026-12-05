@@ -75,6 +75,10 @@ menu:
       name: 后端八股
       url: /backend-bagu/
       weight: 5
+    - identifier: research
+      name: Research
+      url: /research/
+      weight: 6
 
 outputs:
   home:
